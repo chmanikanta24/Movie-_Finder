@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Search Lite (OMDb)</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>🎬 Movie Search Lite</h1>
+    </header>
+
+    <section class="search-section">
+      <div class="search-wrapper">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Enter movie title..."
+          aria-label="Movie search"
+        />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="status" class="status" aria-live="polite"></div>
+    </section>
+
+    <main>
+      <div id="movieContainer" class="movie-container"></div>
+    </main>
+
+    <!-- Movie Details Modal -->
+    <div
+      id="movieModal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-bg"></div>
+      <div class="modal-overlay"></div>
+      <div class="modal-content" role="document">
+        <button
+          id="modalCloseBtn"
+          class="modal-close"
+          aria-label="Close"
+          title="Close"
+        >
+          ×
+        </button>
+        <div class="modal-body">
+          <div class="modal-poster">
+            <img id="modalPoster" src="" alt="Movie poster" />
+          </div>
+          <div class="modal-details">
+            <h2 id="modalTitle"></h2>
+            <p id="modalPlot" class="plot"></p>
+            <div class="detail-grid">
+              <div>
+                <span class="label">Genre:</span> <span id="modalGenre"></span>
+              </div>
+              <div>
+                <span class="label">Released:</span>
+                <span id="modalReleased"></span>
+              </div>
+              <div>
+                <span class="label">IMDB Rating:</span>
+                <span id="modalRating"></span>
+              </div>
+              <div>
+                <span class="label">Actors:</span>
+                <span id="modalActors"></span>
+              </div>
+              <div>
+                <span class="label">Director:</span>
+                <span id="modalDirector"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
